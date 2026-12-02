@@ -94,7 +94,7 @@ final class ItemStackRequest{
 			}
 			return self::readAction($in, $typeId);
 		}, ListSizeLimits::ITEM_STACK_REQUEST_ACTIONS);
-		$filterStrings = CommonTypes::readList($in, CommonTypes::getString(...));
+		$filterStrings = CommonTypes::readList($in, CommonTypes::getString(...), ListSizeLimits::ITEM_STACK_REQUEST_FILTER_STRINGS);
 		$filterStringCause = LE::readSignedInt($in);
 		return new self($requestId, $actions, $filterStrings, $filterStringCause);
 	}
