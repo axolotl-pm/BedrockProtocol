@@ -83,12 +83,7 @@ final class VirtualContainerOpenPacket extends DataPacket implements Clientbound
 		$this->containerId = Byte::readUnsigned($in);
 		$this->sessionId = VarInt::readUnsignedLong($in);
 		$this->title = CommonTypes::getString($in);
-		$slotsCount = VarInt::readUnsignedInt($in);
-		$this->slots = [];
-		for($i = 0; $i < $slotsCount; ++$i){
-			$item = CommonTypes::getItemStackWrapper($in);
-			$this->slots[] = $item;
-		}
+		$this->slots = CommonTypes::readList($in, CommonTypes::getItemStackWrapper(...), ListSizeLimits::VIRTUAL_CONTAINER_OPEN_SLOTS);
 	}
 
 	public function handle(PacketHandlerInterface $handler) : bool{

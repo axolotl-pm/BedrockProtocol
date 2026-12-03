@@ -17,6 +17,7 @@ namespace pocketmine\network\mcpe\protocol;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\VarInt;
+use pocketmine\network\mcpe\protocol\serializer\CommonTypes;
 use pocketmine\network\mcpe\protocol\types\MusicPlaybackFailureEntry;
 use function count;
 
@@ -49,14 +50,7 @@ final class ClientboundMusicPlaybackFailurePacket extends DataPacket implements 
 	}
 
 	protected function decodePayload(ByteBufferReader $in) : void{
-		$this->failures = [];
-		$failureCount = VarInt::readUnsignedInt($in);
-		if($failureCount > 28){
-			throw new PacketDecodeException("Too many failures in ClientboundMusicPlaybackFailurePacket");
-		}
-		for($i = 0, $len = $failureCount; $i < $len; ++$i){
-			$this->failures[] = MusicPlaybackFailureEntry::read($in);
-		}
+		$this->failures = CommonTypes::readList($in, MusicPlaybackFailureEntry::read(...), ListSizeLimits::MUSIC_PLAYBACK_FAILURES);
 	}
 
 	public function handle(PacketHandlerInterface $handler) : bool{
