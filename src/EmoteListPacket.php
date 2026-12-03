@@ -46,14 +46,7 @@ class EmoteListPacket extends DataPacket implements ClientboundPacket, Serverbou
 
 	protected function decodePayload(ByteBufferReader $in) : void{
 		$this->playerActorRuntimeId = CommonTypes::getActorRuntimeId($in);
-		$this->emoteIds = [];
-		$emoteCount = VarInt::readUnsignedInt($in);
-		if($emoteCount > 6){
-			throw new PacketDecodeException("Too many emotes in EmoteListPacket");
-		}
-		for($i = 0, $len = $emoteCount; $i < $len; ++$i){
-			$this->emoteIds[] = CommonTypes::getUUID($in);
-		}
+		$this->emoteIds = CommonTypes::readList($in, CommonTypes::getUUID(...), ListSizeLimits::EMOTE_LIST_EMOTE_IDS);
 	}
 
 	protected function encodePayload(ByteBufferWriter $out) : void{

@@ -47,14 +47,7 @@ class PlayerFogPacket extends DataPacket implements ClientboundPacket{
 	public function getFogLayers() : array{ return $this->fogLayers; }
 
 	protected function decodePayload(ByteBufferReader $in) : void{
-		$this->fogLayers = [];
-		$fogCount = VarInt::readUnsignedInt($in);
-		if($fogCount > 16){
-			throw new PacketDecodeException("Too many fog layers in PlayerFogPacket");
-		}
-		for($i = 0, $len = $fogCount; $i < $len; ++$i){
-			$this->fogLayers[] = CommonTypes::getString($in);
-		}
+		$this->fogLayers = CommonTypes::readList($in, CommonTypes::getString(...), ListSizeLimits::PLAYER_FOG_LAYERS);
 	}
 
 	protected function encodePayload(ByteBufferWriter $out) : void{
