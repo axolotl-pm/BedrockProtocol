@@ -47,6 +47,7 @@ class TextPacket extends DataPacket implements ClientboundPacket, ServerboundPac
 	public string $message;
 	/** @var string[] */
 	public array $parameters = [];
+	public bool $queue = false;
 	public string $xboxUserId = "";
 	public string $platformChatId = "";
 	public ?string $filteredMessage = null;
@@ -195,6 +196,7 @@ class TextPacket extends DataPacket implements ClientboundPacket, ServerboundPac
 				foreach($this->parameters as $p){
 					CommonTypes::putString($out, $p);
 				}
+				CommonTypes::putBool($out, $this->queue);
 				break;
 		}
 
