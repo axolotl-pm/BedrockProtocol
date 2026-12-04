@@ -18,7 +18,6 @@ use pmmp\encoding\Byte;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\VarInt;
-use pocketmine\network\mcpe\protocol\ListSizeLimits;
 use pocketmine\network\mcpe\protocol\serializer\CommonTypes;
 use pocketmine\network\mcpe\protocol\types\GetTypeIdFromConstTrait;
 use function count;
@@ -47,7 +46,7 @@ final class DeprecatedCraftingResultsStackRequestAction extends ItemStackRequest
 	public function getIterations() : int{ return $this->iterations; }
 
 	public static function read(ByteBufferReader $in) : self{
-		$results = CommonTypes::readList($in, DeprecatedCraftingResultsEntry::read(...), ListSizeLimits::ITEM_STACK_REQUEST_CRAFTING_RESULTS);
+		$results = CommonTypes::readList($in, DeprecatedCraftingResultsEntry::read(...));
 		$iterations = Byte::readUnsigned($in);
 		return new self($results, $iterations);
 	}

@@ -59,11 +59,7 @@ class InventoryTransactionPacket extends DataPacket implements ClientboundPacket
 	protected function decodePayload(ByteBufferReader $in) : void{
 		$this->requestId = CommonTypes::readLegacyItemStackRequestId($in);
 
-		$this->requestChangedSlots = CommonTypes::readOptional($in, static fn(ByteBufferReader $in) : array => CommonTypes::readList(
-			$in,
-			InventoryTransactionChangedSlotsHack::read(...),
-			ListSizeLimits::INVENTORY_TRANSACTION_CHANGED_SLOT_CONTAINERS
-		));
+		$this->requestChangedSlots = CommonTypes::readOptional($in, static fn(ByteBufferReader $in) : array => CommonTypes::readList($in, InventoryTransactionChangedSlotsHack::read(...)));
 
 		$transactionType = VarInt::readUnsignedInt($in);
 		$this->trData = match($transactionType) {

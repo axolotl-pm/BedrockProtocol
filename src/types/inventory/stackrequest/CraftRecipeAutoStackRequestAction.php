@@ -17,7 +17,6 @@ namespace pocketmine\network\mcpe\protocol\types\inventory\stackrequest;
 use pmmp\encoding\Byte;
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
-use pocketmine\network\mcpe\protocol\ListSizeLimits;
 use pocketmine\network\mcpe\protocol\serializer\CommonTypes;
 use pocketmine\network\mcpe\protocol\types\GetTypeIdFromConstTrait;
 use pocketmine\network\mcpe\protocol\types\recipe\RecipeIngredient;
@@ -55,7 +54,7 @@ final class CraftRecipeAutoStackRequestAction extends ItemStackRequestAction{
 	public static function read(ByteBufferReader $in) : self{
 		$recipeId = CommonTypes::readRecipeNetId($in);
 		$repetitions = Byte::readUnsigned($in);
-		$ingredients = CommonTypes::readList($in, CommonTypes::readStackRequestIngredient(...), ListSizeLimits::ITEM_STACK_REQUEST_AUTO_CRAFT_INGREDIENTS);
+		$ingredients = CommonTypes::readList($in, CommonTypes::readStackRequestIngredient(...));
 		return new self($recipeId, $repetitions, $ingredients);
 	}
 
