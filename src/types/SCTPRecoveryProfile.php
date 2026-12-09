@@ -17,7 +17,20 @@ namespace pocketmine\network\mcpe\protocol\types;
 enum SCTPRecoveryProfile : int{
 	use PacketIntEnumTrait;
 
-	case DEFAULT = 0;
+	/**
+	 * Vanilla behaviour (called "Default" in the spec). Waits longest before retrying lost data, which is the most stable
+	 * option but can cause brief stalls when packets are lost.
+	 */
+	case CONSERVATIVE = 0;
+
+	/**
+	 * Retries lost data almost immediately. Minimizes stalls on packet loss, but may cause needless retransmissions on
+	 * unstable connections.
+	 */
 	case FAST = 1;
+
+	/**
+	 * Retries lost data sooner than CONSERVATIVE while still tolerating connection jitter.
+	 */
 	case BALANCED = 2;
 }
