@@ -25,7 +25,7 @@ abstract class DataStoreUpdateValue{
 
 	abstract public function write(ByteBufferWriter $out) : void;
 
-	public static function readWithType(ByteBufferReader $in) : DataStoreUpdateValue{
+	public static function read(ByteBufferReader $in) : self{
 		$type = VarInt::readUnsignedInt($in);
 		return match($type){
 			DoubleDataStoreUpdateValue::ID => DoubleDataStoreUpdateValue::read($in),
@@ -33,10 +33,5 @@ abstract class DataStoreUpdateValue{
 			StringDataStoreUpdateValue::ID => StringDataStoreUpdateValue::read($in),
 			default => throw new PacketDecodeException("Unknown DataStoreUpdateValue type $type"),
 		};
-	}
-
-	public function writeWithType(ByteBufferWriter $out) : void{
-		VarInt::writeUnsignedInt($out, $this->getTypeId());
-		$this->write($out);
 	}
 }
