@@ -20,6 +20,7 @@ use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\VarInt;
 use pocketmine\network\mcpe\protocol\serializer\CommonTypes;
 use pocketmine\network\mcpe\protocol\types\inventory\ItemStackWrapper;
+use function count;
 
 class VirtualContainerOpenPacket extends DataPacket implements ClientboundPacket{
 	public const NETWORK_ID = ProtocolInfo::VIRTUAL_CONTAINER_OPEN_PACKET;
@@ -64,12 +65,18 @@ class VirtualContainerOpenPacket extends DataPacket implements ClientboundPacket
 		$this->sessionId = VarInt::readUnsignedLong($in);
 		$this->title = CommonTypes::getString($in);
 		$this->slots = CommonTypes::readList($in, CommonTypes::getItemStackWrapper(...), ListSizeLimits::VIRTUAL_CONTAINER_OPEN_SLOTS);
+		if(count($this->slots) < 1){
+			throw new PacketDecodeException("Virtual container must have at least 1 slot");
+		}
 	}
 
 	protected function encodePayload(ByteBufferWriter $out) : void{
 		Byte::writeUnsigned($out, $this->containerId);
 		VarInt::writeUnsignedLong($out, $this->sessionId);
 		CommonTypes::putString($out, $this->title);
+		if(count($this->slots) < 1){
+			throw new \InvalidArgumentException("Virtual container must have at least 1 slot");
+		}
 		CommonTypes::writeList($out, $this->slots, CommonTypes::putItemStackWrapper(...));
 	}
 
