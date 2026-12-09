@@ -66,6 +66,13 @@ final class SignedChat{
 		return $string;
 	}
 
+	private static function writeString(ByteBufferWriter $out, string $name, int $maxLength, string $string) : void{
+		if(mb_strlen($string, 'UTF-8') > $maxLength){
+			throw new \InvalidArgumentException("$name exceeds the maximum length of $maxLength");
+		}
+		CommonTypes::putString($out, $string);
+	}
+
 	public static function read(ByteBufferReader $in) : self{
 		$keyId = self::readString($in, "Key ID", self::MAX_KEY_ID_LENGTH);
 		$senderId = self::readString($in, "Sender ID", self::MAX_SENDER_ID_LENGTH);
@@ -87,12 +94,12 @@ final class SignedChat{
 	}
 
 	public function write(ByteBufferWriter $out) : void{
-		CommonTypes::putString($out, $this->keyId);
-		CommonTypes::putString($out, $this->senderId);
-		CommonTypes::putString($out, $this->messageId);
-		CommonTypes::putString($out, $this->scanText);
-		CommonTypes::putString($out, $this->redactedText);
-		CommonTypes::putString($out, $this->authorName);
-		CommonTypes::putString($out, $this->signature);
+		self::writeString($out, "Key ID", self::MAX_KEY_ID_LENGTH, $this->keyId);
+		self::writeString($out, "Sender ID", self::MAX_SENDER_ID_LENGTH, $this->senderId);
+		self::writeString($out, "Message ID", self::MAX_MESSAGE_ID_LENGTH, $this->messageId);
+		self::writeString($out, "Scan text", self::MAX_SCAN_TEXT_LENGTH, $this->scanText);
+		self::writeString($out, "Redacted text", self::MAX_REDACTED_TEXT_LENGTH, $this->redactedText);
+		self::writeString($out, "Author name", self::MAX_AUTHOR_NAME_LENGTH, $this->authorName);
+		self::writeString($out, "Signature", self::MAX_SIGNATURE_LENGTH, $this->signature);
 	}
 }

@@ -43,6 +43,13 @@ final class ChatFormatting{
 		return $affix;
 	}
 
+	private static function writeAffix(ByteBufferWriter $out, string $affix) : void{
+		if(mb_strlen($affix, 'UTF-8') > self::MAX_AFFIX_LENGTH){
+			throw new \InvalidArgumentException("Chat formatting affix exceeds the maximum length of " . self::MAX_AFFIX_LENGTH);
+		}
+		CommonTypes::putString($out, $affix);
+	}
+
 	public static function read(ByteBufferReader $in) : self{
 		$namePrefix = CommonTypes::readOptional($in, self::readAffix(...));
 		$namePostfix = CommonTypes::readOptional($in, self::readAffix(...));
@@ -58,9 +65,9 @@ final class ChatFormatting{
 	}
 
 	public function write(ByteBufferWriter $out) : void{
-		CommonTypes::writeOptional($out, $this->namePrefix, CommonTypes::putString(...));
-		CommonTypes::writeOptional($out, $this->namePostfix, CommonTypes::putString(...));
-		CommonTypes::writeOptional($out, $this->messagePrefix, CommonTypes::putString(...));
-		CommonTypes::writeOptional($out, $this->messagePostfix, CommonTypes::putString(...));
+		CommonTypes::writeOptional($out, $this->namePrefix, self::writeAffix(...));
+		CommonTypes::writeOptional($out, $this->namePostfix, self::writeAffix(...));
+		CommonTypes::writeOptional($out, $this->messagePrefix, self::writeAffix(...));
+		CommonTypes::writeOptional($out, $this->messagePostfix, self::writeAffix(...));
 	}
 }

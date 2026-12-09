@@ -47,18 +47,33 @@ class ChatPacket extends DataPacket implements ClientboundPacket, ServerboundPac
 
 	public function getFormatting() : ?ChatFormatting{ return $this->formatting; }
 
-	protected function decodePayload(ByteBufferReader $in) : void{
-		$this->signedChat = SignedChat::read($in);
-		$this->roomId = CommonTypes::readOptional($in, CommonTypes::getString(...));
-		if($this->roomId !== null && mb_strlen($this->roomId, 'UTF-8') > self::MAX_ROOM_ID_LENGTH){
+	/**
+	 * @throws PacketDecodeException
+	 */
+	private static function readRoomId(ByteBufferReader $in) : string{
+		$roomId = CommonTypes::getString($in);
+		if(mb_strlen($roomId, 'UTF-8') > self::MAX_ROOM_ID_LENGTH){
 			throw new PacketDecodeException("Room ID exceeds the maximum length of " . self::MAX_ROOM_ID_LENGTH);
 		}
+		return $roomId;
+	}
+
+	private static function writeRoomId(ByteBufferWriter $out, string $roomId) : void{
+		if(mb_strlen($roomId, 'UTF-8') > self::MAX_ROOM_ID_LENGTH){
+			throw new \InvalidArgumentException("Room ID exceeds the maximum length of " . self::MAX_ROOM_ID_LENGTH);
+		}
+		CommonTypes::putString($out, $roomId);
+	}
+
+	protected function decodePayload(ByteBufferReader $in) : void{
+		$this->signedChat = SignedChat::read($in);
+		$this->roomId = CommonTypes::readOptional($in, self::readRoomId(...));
 		$this->formatting = CommonTypes::readOptional($in, ChatFormatting::read(...));
 	}
 
 	protected function encodePayload(ByteBufferWriter $out) : void{
 		$this->signedChat->write($out);
-		CommonTypes::writeOptional($out, $this->roomId, CommonTypes::putString(...));
+		CommonTypes::writeOptional($out, $this->roomId, self::writeRoomId(...));
 		CommonTypes::writeOptional($out, $this->formatting, fn(ByteBufferWriter $out, ChatFormatting $v) => $v->write($out));
 	}
 

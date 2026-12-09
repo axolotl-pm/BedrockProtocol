@@ -52,6 +52,9 @@ class ServerboundRequestOnlineMusicPlaybackPacket extends DataPacket implements 
 
 	protected function encodePayload(ByteBufferWriter $out) : void{
 		LE::writeUnsignedInt($out, $this->requestId);
+		if(mb_strlen($this->soundEventName, 'UTF-8') > self::MAX_SOUND_EVENT_NAME_LENGTH){
+			throw new \InvalidArgumentException("Sound event name exceeds the maximum length of " . self::MAX_SOUND_EVENT_NAME_LENGTH);
+		}
 		CommonTypes::putString($out, $this->soundEventName);
 	}
 
