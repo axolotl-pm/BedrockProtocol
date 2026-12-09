@@ -141,6 +141,7 @@ class TextPacket extends DataPacket implements ClientboundPacket, ServerboundPac
 				}
 				$this->message = CommonTypes::getString($in);
 				$this->parameters = CommonTypes::readList($in, CommonTypes::getString(...), ListSizeLimits::TEXT_PARAMETERS);
+				$this->queue = CommonTypes::getBool($in);
 				break;
 		}
 
