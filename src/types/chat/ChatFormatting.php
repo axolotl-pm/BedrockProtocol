@@ -16,9 +16,14 @@ namespace pocketmine\network\mcpe\protocol\types\chat;
 
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
+use pmmp\encoding\DataDecodeException;
+use pocketmine\network\mcpe\protocol\PacketDecodeException;
 use pocketmine\network\mcpe\protocol\serializer\CommonTypes;
+use function mb_strlen;
 
 final class ChatFormatting{
+	private const MAX_AFFIX_LENGTH = 64;
+
 	public function __construct(
 		public readonly ?string $namePrefix,
 		public readonly ?string $namePostfix,
@@ -26,11 +31,23 @@ final class ChatFormatting{
 		public readonly ?string $messagePostfix,
 	){}
 
+	/**
+	 * @throws PacketDecodeException
+	 * @throws DataDecodeException
+	 */
+	private static function readAffix(ByteBufferReader $in) : string{
+		$affix = CommonTypes::getString($in);
+		if(mb_strlen($affix, 'UTF-8') > self::MAX_AFFIX_LENGTH){
+			throw new PacketDecodeException("Chat formatting affix exceeds the maximum length of " . self::MAX_AFFIX_LENGTH);
+		}
+		return $affix;
+	}
+
 	public static function read(ByteBufferReader $in) : self{
-		$namePrefix = CommonTypes::readOptional($in, CommonTypes::getString(...));
-		$namePostfix = CommonTypes::readOptional($in, CommonTypes::getString(...));
-		$messagePrefix = CommonTypes::readOptional($in, CommonTypes::getString(...));
-		$messagePostfix = CommonTypes::readOptional($in, CommonTypes::getString(...));
+		$namePrefix = CommonTypes::readOptional($in, self::readAffix(...));
+		$namePostfix = CommonTypes::readOptional($in, self::readAffix(...));
+		$messagePrefix = CommonTypes::readOptional($in, self::readAffix(...));
+		$messagePostfix = CommonTypes::readOptional($in, self::readAffix(...));
 
 		return new self(
 			$namePrefix,

@@ -16,9 +16,19 @@ namespace pocketmine\network\mcpe\protocol\types\chat;
 
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
+use pmmp\encoding\DataDecodeException;
+use pocketmine\network\mcpe\protocol\PacketDecodeException;
 use pocketmine\network\mcpe\protocol\serializer\CommonTypes;
+use function mb_strlen;
 
 final class SignedChat{
+	private const MAX_KEY_ID_LENGTH = 128;
+	private const MAX_SENDER_ID_LENGTH = 64;
+	private const MAX_MESSAGE_ID_LENGTH = 64;
+	private const MAX_SCAN_TEXT_LENGTH = 512;
+	private const MAX_REDACTED_TEXT_LENGTH = 512;
+	private const MAX_AUTHOR_NAME_LENGTH = 192;
+	private const MAX_SIGNATURE_LENGTH = 256;
 
 	public function __construct(
 		private readonly string $keyId,
@@ -44,14 +54,26 @@ final class SignedChat{
 
 	public function getSignature() : string{ return $this->signature; }
 
+	/**
+	 * @throws PacketDecodeException
+	 * @throws DataDecodeException
+	 */
+	private static function readString(ByteBufferReader $in, string $name, int $maxLength) : string{
+		$string = CommonTypes::getString($in);
+		if(mb_strlen($string, 'UTF-8') > $maxLength){
+			throw new PacketDecodeException("$name exceeds the maximum length of $maxLength");
+		}
+		return $string;
+	}
+
 	public static function read(ByteBufferReader $in) : self{
-		$keyId = CommonTypes::getString($in);
-		$senderId = CommonTypes::getString($in);
-		$messageId = CommonTypes::getString($in);
-		$scanText = CommonTypes::getString($in);
-		$redactedText = CommonTypes::getString($in);
-		$authorName = CommonTypes::getString($in);
-		$signature = CommonTypes::getString($in);
+		$keyId = self::readString($in, "Key ID", self::MAX_KEY_ID_LENGTH);
+		$senderId = self::readString($in, "Sender ID", self::MAX_SENDER_ID_LENGTH);
+		$messageId = self::readString($in, "Message ID", self::MAX_MESSAGE_ID_LENGTH);
+		$scanText = self::readString($in, "Scan text", self::MAX_SCAN_TEXT_LENGTH);
+		$redactedText = self::readString($in, "Redacted text", self::MAX_REDACTED_TEXT_LENGTH);
+		$authorName = self::readString($in, "Author name", self::MAX_AUTHOR_NAME_LENGTH);
+		$signature = self::readString($in, "Signature", self::MAX_SIGNATURE_LENGTH);
 
 		return new self(
 			$keyId,
