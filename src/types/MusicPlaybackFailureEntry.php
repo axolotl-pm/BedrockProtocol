@@ -25,17 +25,14 @@ final class MusicPlaybackFailureEntry{
 		private readonly string $description
 	){}
 
-	public function getState() : MusicPlaybackState{
-		return $this->state;
-	}
+	public function getState() : MusicPlaybackState{ return $this->state; }
 
-	public function getDescription() : string{
-		return $this->description;
-	}
+	public function getDescription() : string{ return $this->description; }
 
 	public static function read(ByteBufferReader $in) : self{
 		$state = MusicPlaybackState::fromPacket(CommonTypes::getString($in));
 		$description = CommonTypes::getString($in);
+
 		return new self($state, $description);
 	}
 

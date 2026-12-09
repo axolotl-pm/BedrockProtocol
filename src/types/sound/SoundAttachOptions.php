@@ -24,13 +24,13 @@ final class SoundAttachOptions{
 		public readonly int $actorRuntimeId
 	){}
 
-	public function write(ByteBufferWriter $out) : void{
-		CommonTypes::putActorRuntimeId($out, $this->actorRuntimeId);
+	public static function read(ByteBufferReader $in) : self{
+		$actorRuntimeId = CommonTypes::getActorRuntimeId($in);
+
+		return new self($actorRuntimeId);
 	}
 
-	public static function read(ByteBufferReader $in) : self{
-		return new self(
-			CommonTypes::getActorRuntimeId($in)
-		);
+	public function write(ByteBufferWriter $out) : void{
+		CommonTypes::putActorRuntimeId($out, $this->actorRuntimeId);
 	}
 }

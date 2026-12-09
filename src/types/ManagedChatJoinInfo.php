@@ -30,7 +30,9 @@ final class ManagedChatJoinInfo{
 	public function isEnabled() : bool{ return $this->enabled; }
 
 	public static function read(ByteBufferReader $in) : self{
-		return new self(CommonTypes::getBool($in));
+		$enabled = CommonTypes::getBool($in);
+
+		return new self($enabled);
 	}
 
 	public function write(ByteBufferWriter $out) : void{
