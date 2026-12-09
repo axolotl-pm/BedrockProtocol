@@ -23,7 +23,10 @@ final class AttributeValueString extends AttributeValue{
 
 	public const OPERATION_OVERRIDE = "override";
 
-	public function __construct(private string $value, private string $operation){}
+	public function __construct(
+		private string $value,
+		private string $operation,
+	){}
 
 	public function getValue() : string{ return $this->value; }
 

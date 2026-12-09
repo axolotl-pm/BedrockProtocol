@@ -34,47 +34,22 @@ final class PassengerOfBlockData{
 		private readonly float $rotationLimit,
 		private readonly EmoteType $emoteType,
 		private readonly int $blockType,
-		private readonly UuidInterface $packUUID
-	){
-	}
+		private readonly UuidInterface $packUUID,
+	){}
 
-	public function getBlockPos() : BlockPosition{
-		return $this->blockPos;
-	}
+	public function getBlockPos() : BlockPosition{ return $this->blockPos; }
 
-	public function getOffset() : Vector3{
-		return $this->offset;
-	}
+	public function getOffset() : Vector3{ return $this->offset; }
 
-	public function getRotation() : float{
-		return $this->rotation;
-	}
+	public function getRotation() : float{ return $this->rotation; }
 
-	public function getRotationLimit() : float{
-		return $this->rotationLimit;
-	}
+	public function getRotationLimit() : float{ return $this->rotationLimit; }
 
-	public function getEmoteType() : EmoteType{
-		return $this->emoteType;
-	}
+	public function getEmoteType() : EmoteType{ return $this->emoteType; }
 
-	public function getBlockType() : int{
-		return $this->blockType;
-	}
+	public function getBlockType() : int{ return $this->blockType; }
 
-	public function getPackUUID() : UuidInterface{
-		return $this->packUUID;
-	}
-
-	public function write(ByteBufferWriter $out) : void{
-		CommonTypes::putBlockPosition($out, $this->blockPos);
-		CommonTypes::putVector3($out, $this->offset);
-		LE::writeFloat($out, $this->rotation);
-		LE::writeFloat($out, $this->rotationLimit);
-		Byte::writeUnsigned($out, $this->emoteType->value);
-		LE::writeUnsignedLong($out, $this->blockType);
-		CommonTypes::putUUID($out, $this->packUUID);
-	}
+	public function getPackUUID() : UuidInterface{ return $this->packUUID; }
 
 	public static function read(ByteBufferReader $in) : self{
 		$blockPos = CommonTypes::getBlockPosition($in);
@@ -85,6 +60,24 @@ final class PassengerOfBlockData{
 		$blockType = LE::readUnsignedLong($in);
 		$packUUID = CommonTypes::getUUID($in);
 
-		return new self($blockPos, $offset, $rotation, $rotationLimit, $emoteType, $blockType, $packUUID);
+		return new self(
+			$blockPos,
+			$offset,
+			$rotation,
+			$rotationLimit,
+			$emoteType,
+			$blockType,
+			$packUUID,
+		);
+	}
+
+	public function write(ByteBufferWriter $out) : void{
+		CommonTypes::putBlockPosition($out, $this->blockPos);
+		CommonTypes::putVector3($out, $this->offset);
+		LE::writeFloat($out, $this->rotation);
+		LE::writeFloat($out, $this->rotationLimit);
+		Byte::writeUnsigned($out, $this->emoteType->value);
+		LE::writeUnsignedLong($out, $this->blockType);
+		CommonTypes::putUUID($out, $this->packUUID);
 	}
 }

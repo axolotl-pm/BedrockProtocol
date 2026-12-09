@@ -36,7 +36,6 @@ class PlaySoundPacket extends DataPacket implements ClientboundPacket{
 	public ?int $serverSoundHandle = null;
 	public ?float $playbackPositionSeconds = null;
 	public ?float $startDelaySeconds = null;
-
 	public ?SoundAttachOptions $soundAttachOptions = null;
 
 	/**

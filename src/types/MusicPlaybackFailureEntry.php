@@ -22,7 +22,7 @@ final class MusicPlaybackFailureEntry{
 
 	public function __construct(
 		private readonly MusicPlaybackState $state,
-		private readonly string $description
+		private readonly string $description,
 	){}
 
 	public function getState() : MusicPlaybackState{ return $this->state; }

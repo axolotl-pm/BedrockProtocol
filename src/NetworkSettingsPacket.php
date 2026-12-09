@@ -38,7 +38,6 @@ class NetworkSettingsPacket extends DataPacket implements ClientboundPacket{
 	private bool $enableClientThrottling;
 	private int $clientThrottleThreshold;
 	private float $clientThrottleScalar;
-
 	private SCTPRecoveryProfile $recoveryProfile;
 
 	/**

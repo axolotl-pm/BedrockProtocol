@@ -25,9 +25,7 @@ class VirtualContainerClosePacket extends DataPacket implements ClientboundPacke
 	public const NETWORK_ID = ProtocolInfo::VIRTUAL_CONTAINER_CLOSE_PACKET;
 
 	private int $sessionId;
-
 	private VirtualContainerCloseRequestKind $kind;
-
 	private VirtualContainerCloseCause $cause;
 
 	/**

@@ -25,11 +25,8 @@ class VirtualContainerOpenPacket extends DataPacket implements ClientboundPacket
 	public const NETWORK_ID = ProtocolInfo::VIRTUAL_CONTAINER_OPEN_PACKET;
 
 	private int $containerId;
-
 	private int $sessionId;
-
 	private string $title;
-
 	/** @phpstan-var list<ItemStackWrapper> */
 	private array $slots;
 

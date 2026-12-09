@@ -28,7 +28,7 @@ final class TransferPlayerUIOptions{
 		private readonly ?bool $bodyVisible,
 		private readonly ?string $cancelButtonText,
 		private readonly ?bool $cancelButtonVisible,
-		private readonly ?float $cancelButtonDelaySeconds
+		private readonly ?float $cancelButtonDelaySeconds,
 	){}
 
 	public function getTitleText() : ?string{ return $this->titleText; }
@@ -60,7 +60,7 @@ final class TransferPlayerUIOptions{
 			$bodyVisible,
 			$cancelButtonText,
 			$cancelButtonVisible,
-			$cancelButtonDelaySeconds
+			$cancelButtonDelaySeconds,
 		);
 	}
 
