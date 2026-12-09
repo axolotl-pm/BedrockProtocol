@@ -27,8 +27,22 @@ final class SignedChat{
 		private readonly string $scanText,
 		private readonly string $redactedText,
 		private readonly string $authorName,
-		private readonly string $signature
+		private readonly string $signature,
 	){}
+
+	public function getKeyId() : string{ return $this->keyId; }
+
+	public function getSenderId() : string{ return $this->senderId; }
+
+	public function getMessageId() : string{ return $this->messageId; }
+
+	public function getScanText() : string{ return $this->scanText; }
+
+	public function getRedactedText() : string{ return $this->redactedText; }
+
+	public function getAuthorName() : string{ return $this->authorName; }
+
+	public function getSignature() : string{ return $this->signature; }
 
 	public static function read(ByteBufferReader $in) : self{
 		$keyId = CommonTypes::getString($in);
