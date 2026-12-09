@@ -27,11 +27,15 @@ class VirtualContainerOpenPacket extends DataPacket implements ClientboundPacket
 	private int $containerId;
 	private int $sessionId;
 	private string $title;
-	/** @phpstan-var list<ItemStackWrapper> */
+	/**
+	 * @var ItemStackWrapper[]
+	 * @phpstan-var list<ItemStackWrapper>
+	 */
 	private array $slots;
 
 	/**
 	 * @generate-create-func
+	 * @param ItemStackWrapper[] $slots
 	 * @phpstan-param list<ItemStackWrapper> $slots
 	 */
 	public static function create(int $containerId, int $sessionId, string $title, array $slots) : self{
