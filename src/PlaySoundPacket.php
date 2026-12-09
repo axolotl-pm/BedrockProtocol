@@ -54,7 +54,7 @@ class PlaySoundPacket extends DataPacket implements ClientboundPacket{
 		?int $serverSoundHandle,
 		?float $playbackPositionSeconds,
 		?float $startDelaySeconds,
-		?SoundAttachOptions $soundAttachOptions
+		?SoundAttachOptions $soundAttachOptions,
 	) : self{
 		$result = new self;
 		$result->soundName = $soundName;

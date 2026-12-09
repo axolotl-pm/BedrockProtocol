@@ -44,14 +44,7 @@ class NetworkSettingsPacket extends DataPacket implements ClientboundPacket{
 	/**
 	 * @generate-create-func
 	 */
-	public static function create(
-		int $compressionThreshold,
-		CompressionAlgorithm $compressionAlgorithm,
-		bool $enableClientThrottling,
-		int $clientThrottleThreshold,
-		float $clientThrottleScalar,
-		SCTPRecoveryProfile $recoveryProfile
-	) : self{
+	public static function create(int $compressionThreshold, CompressionAlgorithm $compressionAlgorithm, bool $enableClientThrottling, int $clientThrottleThreshold, float $clientThrottleScalar, SCTPRecoveryProfile $recoveryProfile) : self{
 		$result = new self;
 		$result->compressionThreshold = $compressionThreshold;
 		$result->compressionAlgorithm = $compressionAlgorithm;
