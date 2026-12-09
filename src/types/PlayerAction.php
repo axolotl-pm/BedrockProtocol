@@ -55,7 +55,7 @@ final class PlayerAction{
 	public const STOP_CRAWLING = 33;
 	public const START_FLYING = 34;
 	public const STOP_FLYING = 35;
-
+	public const CLIENT_ACK_SERVER_DATA = 36;
 	public const START_USING_ITEM = 37;
 	public const SWAP_OFFHAND = 38;
 
