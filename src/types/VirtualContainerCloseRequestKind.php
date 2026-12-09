@@ -14,6 +14,9 @@ declare(strict_types=1);
 
 namespace pocketmine\network\mcpe\protocol\types;
 
+/**
+ * Spec name: VirtualContainerCloseKind
+ */
 enum VirtualContainerCloseRequestKind : int{
 	use PacketIntEnumTrait;
 
