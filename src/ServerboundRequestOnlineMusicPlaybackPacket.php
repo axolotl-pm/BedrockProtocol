@@ -18,9 +18,12 @@ use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\LE;
 use pocketmine\network\mcpe\protocol\serializer\CommonTypes;
+use function mb_strlen;
 
 class ServerboundRequestOnlineMusicPlaybackPacket extends DataPacket implements ServerboundPacket{
 	public const NETWORK_ID = ProtocolInfo::SERVERBOUND_REQUEST_ONLINE_MUSIC_PLAYBACK_PACKET;
+
+	private const MAX_SOUND_EVENT_NAME_LENGTH = 256;
 
 	private int $requestId;
 	private string $soundEventName;
@@ -42,6 +45,9 @@ class ServerboundRequestOnlineMusicPlaybackPacket extends DataPacket implements 
 	protected function decodePayload(ByteBufferReader $in) : void{
 		$this->requestId = LE::readUnsignedInt($in);
 		$this->soundEventName = CommonTypes::getString($in);
+		if(mb_strlen($this->soundEventName, 'UTF-8') > self::MAX_SOUND_EVENT_NAME_LENGTH){
+			throw new PacketDecodeException("Sound event name exceeds the maximum length of " . self::MAX_SOUND_EVENT_NAME_LENGTH);
+		}
 	}
 
 	protected function encodePayload(ByteBufferWriter $out) : void{
