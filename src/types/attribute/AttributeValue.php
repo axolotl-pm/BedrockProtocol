@@ -29,12 +29,13 @@ abstract class AttributeValue{
 	abstract public function write(ByteBufferWriter $out) : void;
 
 	public static function read(ByteBufferReader $in) : self{
-		return match(VarInt::readUnsignedInt($in)){
+		$type = VarInt::readUnsignedInt($in);
+		return match($type){
 			AttributeValueBool::ID => AttributeValueBool::read($in),
 			AttributeValueFloat::ID => AttributeValueFloat::read($in),
 			AttributeValueColor::ID => AttributeValueColor::read($in),
 			AttributeValueString::ID => AttributeValueString::read($in),
-			default => throw new PacketDecodeException("Unknown AttributeValue type"),
+			default => throw new PacketDecodeException("Unknown AttributeValue type $type"),
 		};
 	}
 }

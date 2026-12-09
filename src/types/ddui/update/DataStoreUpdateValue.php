@@ -26,11 +26,12 @@ abstract class DataStoreUpdateValue{
 	abstract public function write(ByteBufferWriter $out) : void;
 
 	public static function readWithType(ByteBufferReader $in) : DataStoreUpdateValue{
-		return match(VarInt::readUnsignedInt($in)){
-			DataStoreUpdateValueType::DOUBLE => DoubleDataStoreUpdateValue::read($in),
-			DataStoreUpdateValueType::BOOL => BoolDataStoreUpdateValue::read($in),
-			DataStoreUpdateValueType::STRING => StringDataStoreUpdateValue::read($in),
-			default => throw new PacketDecodeException("Unknown DataStoreValueType"),
+		$type = VarInt::readUnsignedInt($in);
+		return match($type){
+			DoubleDataStoreUpdateValue::ID => DoubleDataStoreUpdateValue::read($in),
+			BoolDataStoreUpdateValue::ID => BoolDataStoreUpdateValue::read($in),
+			StringDataStoreUpdateValue::ID => StringDataStoreUpdateValue::read($in),
+			default => throw new PacketDecodeException("Unknown DataStoreUpdateValue type $type"),
 		};
 	}
 
