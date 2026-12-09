@@ -25,30 +25,38 @@ final class SignedChat{
 		private readonly string $senderId,
 		private readonly string $messageId,
 		private readonly string $scanText,
-		private readonly string $radactedText,
+		private readonly string $redactedText,
 		private readonly string $authorName,
 		private readonly string $signature
 	){}
+
+	public static function read(ByteBufferReader $in) : self{
+		$keyId = CommonTypes::getString($in);
+		$senderId = CommonTypes::getString($in);
+		$messageId = CommonTypes::getString($in);
+		$scanText = CommonTypes::getString($in);
+		$redactedText = CommonTypes::getString($in);
+		$authorName = CommonTypes::getString($in);
+		$signature = CommonTypes::getString($in);
+
+		return new self(
+			$keyId,
+			$senderId,
+			$messageId,
+			$scanText,
+			$redactedText,
+			$authorName,
+			$signature,
+		);
+	}
 
 	public function write(ByteBufferWriter $out) : void{
 		CommonTypes::putString($out, $this->keyId);
 		CommonTypes::putString($out, $this->senderId);
 		CommonTypes::putString($out, $this->messageId);
 		CommonTypes::putString($out, $this->scanText);
-		CommonTypes::putString($out, $this->radactedText);
+		CommonTypes::putString($out, $this->redactedText);
 		CommonTypes::putString($out, $this->authorName);
 		CommonTypes::putString($out, $this->signature);
-	}
-
-	public static function read(ByteBufferReader $in) : self{
-		return new self(
-			CommonTypes::getString($in),
-			CommonTypes::getString($in),
-			CommonTypes::getString($in),
-			CommonTypes::getString($in),
-			CommonTypes::getString($in),
-			CommonTypes::getString($in),
-			CommonTypes::getString($in)
-		);
 	}
 }

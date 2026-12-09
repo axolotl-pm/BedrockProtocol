@@ -26,19 +26,24 @@ final class ChatFormatting{
 		public readonly ?string $messagePostfix,
 	){}
 
+	public static function read(ByteBufferReader $in) : self{
+		$namePrefix = CommonTypes::readOptional($in, CommonTypes::getString(...));
+		$namePostfix = CommonTypes::readOptional($in, CommonTypes::getString(...));
+		$messagePrefix = CommonTypes::readOptional($in, CommonTypes::getString(...));
+		$messagePostfix = CommonTypes::readOptional($in, CommonTypes::getString(...));
+
+		return new self(
+			$namePrefix,
+			$namePostfix,
+			$messagePrefix,
+			$messagePostfix,
+		);
+	}
+
 	public function write(ByteBufferWriter $out) : void{
 		CommonTypes::writeOptional($out, $this->namePrefix, CommonTypes::putString(...));
 		CommonTypes::writeOptional($out, $this->namePostfix, CommonTypes::putString(...));
 		CommonTypes::writeOptional($out, $this->messagePrefix, CommonTypes::putString(...));
 		CommonTypes::writeOptional($out, $this->messagePostfix, CommonTypes::putString(...));
-	}
-
-	public static function read(ByteBufferReader $in) : self{
-		return new self(
-			CommonTypes::readOptional($in, CommonTypes::getString(...)),
-			CommonTypes::readOptional($in, CommonTypes::getString(...)),
-			CommonTypes::readOptional($in, CommonTypes::getString(...)),
-			CommonTypes::readOptional($in, CommonTypes::getString(...))
-		);
 	}
 }
