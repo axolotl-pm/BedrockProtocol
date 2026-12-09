@@ -19,7 +19,7 @@ use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\LE;
 use pocketmine\network\mcpe\protocol\serializer\CommonTypes;
 
-final class ServerboundRequestOnlineMusicPlaybackPacket extends DataPacket implements ServerboundPacket{
+class ServerboundRequestOnlineMusicPlaybackPacket extends DataPacket implements ServerboundPacket{
 	public const NETWORK_ID = ProtocolInfo::SERVERBOUND_REQUEST_ONLINE_MUSIC_PLAYBACK_PACKET;
 
 	private int $requestId;
@@ -35,22 +35,18 @@ final class ServerboundRequestOnlineMusicPlaybackPacket extends DataPacket imple
 		return $result;
 	}
 
-	public function getRequestId() : int{
-		return $this->requestId;
-	}
+	public function getRequestId() : int{ return $this->requestId; }
 
-	public function getSoundEventName() : string{
-		return $this->soundEventName;
+	public function getSoundEventName() : string{ return $this->soundEventName; }
+
+	protected function decodePayload(ByteBufferReader $in) : void{
+		$this->requestId = LE::readUnsignedInt($in);
+		$this->soundEventName = CommonTypes::getString($in);
 	}
 
 	protected function encodePayload(ByteBufferWriter $out) : void{
 		LE::writeUnsignedInt($out, $this->requestId);
 		CommonTypes::putString($out, $this->soundEventName);
-	}
-
-	protected function decodePayload(ByteBufferReader $in) : void{
-		$this->requestId = LE::readUnsignedInt($in);
-		$this->soundEventName = CommonTypes::getString($in);
 	}
 
 	public function handle(PacketHandlerInterface $handler) : bool{

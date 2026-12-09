@@ -21,7 +21,7 @@ use pmmp\encoding\VarInt;
 use pocketmine\network\mcpe\protocol\types\VirtualContainerCloseCause;
 use pocketmine\network\mcpe\protocol\types\VirtualContainerCloseRequestKind;
 
-final class VirtualContainerClosePacket extends DataPacket implements ClientboundPacket, ServerboundPacket{
+class VirtualContainerClosePacket extends DataPacket implements ClientboundPacket, ServerboundPacket{
 	public const NETWORK_ID = ProtocolInfo::VIRTUAL_CONTAINER_CLOSE_PACKET;
 
 	private int $sessionId;
@@ -41,28 +41,22 @@ final class VirtualContainerClosePacket extends DataPacket implements Clientboun
 		return $result;
 	}
 
-	public function getSessionId() : int{
-		return $this->sessionId;
-	}
+	public function getSessionId() : int{ return $this->sessionId; }
 
-	public function getKind() : VirtualContainerCloseRequestKind{
-		return $this->kind;
-	}
+	public function getKind() : VirtualContainerCloseRequestKind{ return $this->kind; }
 
-	public function getCause() : VirtualContainerCloseCause{
-		return $this->cause;
+	public function getCause() : VirtualContainerCloseCause{ return $this->cause; }
+
+	protected function decodePayload(ByteBufferReader $in) : void{
+		$this->sessionId = VarInt::readUnsignedLong($in);
+		$this->kind = VirtualContainerCloseRequestKind::fromPacket(Byte::readUnsigned($in));
+		$this->cause = VirtualContainerCloseCause::fromPacket(Byte::readUnsigned($in));
 	}
 
 	protected function encodePayload(ByteBufferWriter $out) : void{
 		VarInt::writeUnsignedLong($out, $this->sessionId);
 		Byte::writeUnsigned($out, $this->kind->value);
 		Byte::writeUnsigned($out, $this->cause->value);
-	}
-
-	protected function decodePayload(ByteBufferReader $in) : void{
-		$this->sessionId = VarInt::readUnsignedLong($in);
-		$this->kind = VirtualContainerCloseRequestKind::fromPacket(Byte::readUnsigned($in));
-		$this->cause = VirtualContainerCloseCause::fromPacket(Byte::readUnsigned($in));
 	}
 
 	public function handle(PacketHandlerInterface $handler) : bool{

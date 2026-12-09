@@ -16,20 +16,22 @@ namespace pocketmine\network\mcpe\protocol;
 
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
-use pmmp\encoding\VarInt;
 use pocketmine\network\mcpe\protocol\serializer\CommonTypes;
 use pocketmine\network\mcpe\protocol\types\MusicPlaybackFailureEntry;
-use function count;
 
-final class ClientboundMusicPlaybackFailurePacket extends DataPacket implements ClientboundPacket{
+class ClientboundMusicPlaybackFailurePacket extends DataPacket implements ClientboundPacket{
 	public const NETWORK_ID = ProtocolInfo::CLIENTBOUND_MUSIC_PLAYBACK_FAILURE_PACKET;
 
-	/** @var MusicPlaybackFailureEntry[] */
+	/**
+	 * @var MusicPlaybackFailureEntry[]
+	 * @phpstan-var list<MusicPlaybackFailureEntry>
+	 */
 	private array $failures;
 
 	/**
 	 * @generate-create-func
 	 * @param MusicPlaybackFailureEntry[] $failures
+	 * @phpstan-param list<MusicPlaybackFailureEntry> $failures
 	 */
 	public static function create(array $failures) : self{
 		$result = new self;
@@ -37,20 +39,18 @@ final class ClientboundMusicPlaybackFailurePacket extends DataPacket implements 
 		return $result;
 	}
 
-	/** @return MusicPlaybackFailureEntry[] */
-	public function getFailures() : array{
-		return $this->failures;
-	}
-
-	protected function encodePayload(ByteBufferWriter $out) : void{
-		VarInt::writeUnsignedInt($out, count($this->failures));
-		foreach($this->failures as $failure){
-			$failure->write($out);
-		}
-	}
+	/**
+	 * @return MusicPlaybackFailureEntry[]
+	 * @phpstan-return list<MusicPlaybackFailureEntry>
+	 */
+	public function getFailures() : array{ return $this->failures; }
 
 	protected function decodePayload(ByteBufferReader $in) : void{
 		$this->failures = CommonTypes::readList($in, MusicPlaybackFailureEntry::read(...), ListSizeLimits::MUSIC_PLAYBACK_FAILURES);
+	}
+
+	protected function encodePayload(ByteBufferWriter $out) : void{
+		CommonTypes::writeList($out, $this->failures, fn(ByteBufferWriter $out, MusicPlaybackFailureEntry $v) => $v->write($out));
 	}
 
 	public function handle(PacketHandlerInterface $handler) : bool{

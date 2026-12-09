@@ -20,9 +20,8 @@ use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\VarInt;
 use pocketmine\network\mcpe\protocol\serializer\CommonTypes;
 use pocketmine\network\mcpe\protocol\types\inventory\ItemStackWrapper;
-use function count;
 
-final class VirtualContainerOpenPacket extends DataPacket implements ClientboundPacket{
+class VirtualContainerOpenPacket extends DataPacket implements ClientboundPacket{
 	public const NETWORK_ID = ProtocolInfo::VIRTUAL_CONTAINER_OPEN_PACKET;
 
 	private int $containerId;
@@ -35,9 +34,8 @@ final class VirtualContainerOpenPacket extends DataPacket implements Clientbound
 	private array $slots;
 
 	/**
-	 * @phpstan-param list<ItemStackWrapper> $slots
-	 *
 	 * @generate-create-func
+	 * @phpstan-param list<ItemStackWrapper> $slots
 	 */
 	public static function create(int $containerId, int $sessionId, string $title, array $slots) : self{
 		$result = new self;
@@ -48,42 +46,30 @@ final class VirtualContainerOpenPacket extends DataPacket implements Clientbound
 		return $result;
 	}
 
-	public function getContainerId() : int{
-		return $this->containerId;
-	}
+	public function getContainerId() : int{ return $this->containerId; }
 
-	public function getSessionId() : int{
-		return $this->sessionId;
-	}
+	public function getSessionId() : int{ return $this->sessionId; }
 
-	public function getTitle() : string{
-		return $this->title;
-	}
+	public function getTitle() : string{ return $this->title; }
 
 	/**
 	 * @return ItemStackWrapper[]
 	 * @phpstan-return list<ItemStackWrapper>
 	 */
-	public function getSlots() : array{
-		return $this->slots;
-	}
-
-	protected function encodePayload(ByteBufferWriter $out) : void{
-		Byte::writeUnsigned($out, $this->containerId);
-		VarInt::writeUnsignedLong($out, $this->sessionId);
-		CommonTypes::putString($out, $this->title);
-		VarInt::writeUnsignedInt($out, count($this->slots));
-		for($i = 0; $i < count($this->slots); ++$i){
-			$item = $this->slots[$i];
-			CommonTypes::putItemStackWrapper($out, $item);
-		}
-	}
+	public function getSlots() : array{ return $this->slots; }
 
 	protected function decodePayload(ByteBufferReader $in) : void{
 		$this->containerId = Byte::readUnsigned($in);
 		$this->sessionId = VarInt::readUnsignedLong($in);
 		$this->title = CommonTypes::getString($in);
 		$this->slots = CommonTypes::readList($in, CommonTypes::getItemStackWrapper(...), ListSizeLimits::VIRTUAL_CONTAINER_OPEN_SLOTS);
+	}
+
+	protected function encodePayload(ByteBufferWriter $out) : void{
+		Byte::writeUnsigned($out, $this->containerId);
+		VarInt::writeUnsignedLong($out, $this->sessionId);
+		CommonTypes::putString($out, $this->title);
+		CommonTypes::writeList($out, $this->slots, CommonTypes::putItemStackWrapper(...));
 	}
 
 	public function handle(PacketHandlerInterface $handler) : bool{

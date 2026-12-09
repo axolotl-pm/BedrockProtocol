@@ -20,7 +20,7 @@ use pmmp\encoding\LE;
 use pocketmine\network\mcpe\protocol\serializer\CommonTypes;
 use pocketmine\network\mcpe\protocol\types\MusicPlaybackState;
 
-final class ClientboundOnlineMusicPlaybackResponsePacket extends DataPacket implements ClientboundPacket{
+class ClientboundOnlineMusicPlaybackResponsePacket extends DataPacket implements ClientboundPacket{
 	public const NETWORK_ID = ProtocolInfo::CLIENTBOUND_ONLINE_MUSIC_PLAYBACK_RESPONSE_PACKET;
 
 	private int $requestId;
@@ -40,20 +40,19 @@ final class ClientboundOnlineMusicPlaybackResponsePacket extends DataPacket impl
 		return $result;
 	}
 
-	public function getRequestId() : int{
-		return $this->requestId;
-	}
+	public function getRequestId() : int{ return $this->requestId; }
 
-	public function getState() : MusicPlaybackState{
-		return $this->state;
-	}
+	public function getState() : MusicPlaybackState{ return $this->state; }
 
-	public function getSharedMetadata() : string{
-		return $this->sharedMetadata;
-	}
+	public function getSharedMetadata() : string{ return $this->sharedMetadata; }
 
-	public function getPlaybackContent() : string{
-		return $this->playbackContent;
+	public function getPlaybackContent() : string{ return $this->playbackContent; }
+
+	protected function decodePayload(ByteBufferReader $in) : void{
+		$this->requestId = LE::readUnsignedInt($in);
+		$this->state = MusicPlaybackState::fromPacket(CommonTypes::getString($in));
+		$this->sharedMetadata = CommonTypes::getString($in);
+		$this->playbackContent = CommonTypes::getString($in);
 	}
 
 	protected function encodePayload(ByteBufferWriter $out) : void{
@@ -61,13 +60,6 @@ final class ClientboundOnlineMusicPlaybackResponsePacket extends DataPacket impl
 		CommonTypes::putString($out, $this->state->value);
 		CommonTypes::putString($out, $this->sharedMetadata);
 		CommonTypes::putString($out, $this->playbackContent);
-	}
-
-	protected function decodePayload(ByteBufferReader $in) : void{
-		$this->requestId = LE::readUnsignedInt($in);
-		$this->state = MusicPlaybackState::fromPacket(CommonTypes::getString($in));
-		$this->sharedMetadata = CommonTypes::getString($in);
-		$this->playbackContent = CommonTypes::getString($in);
 	}
 
 	public function handle(PacketHandlerInterface $handler) : bool{
