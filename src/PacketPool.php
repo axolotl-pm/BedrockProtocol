@@ -176,7 +176,6 @@ class PacketPool{
 		$this->registerPacket(new PositionTrackingDBClientRequestPacket());
 		$this->registerPacket(new DebugInfoPacket());
 		$this->registerPacket(new PacketViolationWarningPacket());
-		$this->registerPacket(new MotionPredictionHintsPacket());
 		$this->registerPacket(new AnimateEntityPacket());
 		$this->registerPacket(new CameraShakePacket());
 		$this->registerPacket(new PlayerFogPacket());
@@ -279,6 +278,8 @@ class PacketPool{
 		$this->registerPacket(new ClientboundMusicPlaybackFailurePacket());
 		$this->registerPacket(new VirtualContainerOpenPacket());
 		$this->registerPacket(new VirtualContainerClosePacket());
+		$this->registerPacket(new ClientboundPackSettingsRemotePackCatalogPacket());
+		$this->registerPacket(new ClientboundShiftCollectionsPacket());
 	}
 
 	public function registerPacket(Packet $packet) : void{

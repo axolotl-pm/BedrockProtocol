@@ -16,6 +16,7 @@ namespace pocketmine\network\mcpe\protocol;
 
 use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
+use pmmp\encoding\LE;
 use pocketmine\network\mcpe\protocol\serializer\CommonTypes;
 use pocketmine\network\mcpe\protocol\types\sound\AudioContentPlaybackType;
 
@@ -26,16 +27,18 @@ final class ClientboundPlayAudioContentPacket extends DataPacket implements Clie
 	private string $playbackContent; //compact JWT in spec
 	private AudioContentPlaybackType $playbackType;
 	private PlaySoundPacket $playSound;
+	private float $fadeOutSeconds;
 
 	/**
 	 * @generate-create-func
 	 */
-	public static function create(string $sharedMetadata, string $playbackContent, AudioContentPlaybackType $playbackType, PlaySoundPacket $playSound) : self{
+	public static function create(string $sharedMetadata, string $playbackContent, AudioContentPlaybackType $playbackType, PlaySoundPacket $playSound, float $fadeOutSeconds) : self{
 		$result = new self;
 		$result->sharedMetadata = $sharedMetadata;
 		$result->playbackContent = $playbackContent;
 		$result->playbackType = $playbackType;
 		$result->playSound = $playSound;
+		$result->fadeOutSeconds = $fadeOutSeconds;
 		return $result;
 	}
 
@@ -55,12 +58,17 @@ final class ClientboundPlayAudioContentPacket extends DataPacket implements Clie
 		return $this->playSound;
 	}
 
+	public function getFadeOutSeconds() : float{
+		return $this->fadeOutSeconds;
+	}
+
 	protected function decodePayload(ByteBufferReader $in) : void{
 		$this->sharedMetadata = CommonTypes::getString($in);
 		$this->playbackContent = CommonTypes::getString($in);
 		$this->playbackType = AudioContentPlaybackType::fromPacket(CommonTypes::getString($in));
 		$this->playSound = new PlaySoundPacket();
 		$this->playSound->decodePayload($in);
+		$this->fadeOutSeconds = LE::readFloat($in);
 	}
 
 	protected function encodePayload(ByteBufferWriter $out) : void{
@@ -68,6 +76,7 @@ final class ClientboundPlayAudioContentPacket extends DataPacket implements Clie
 		CommonTypes::putString($out, $this->playbackContent);
 		CommonTypes::putString($out, $this->playbackType->value);
 		$this->playSound->encodePayload($out);
+		LE::writeFloat($out, $this->fadeOutSeconds);
 	}
 
 	public function handle(PacketHandlerInterface $handler) : bool{

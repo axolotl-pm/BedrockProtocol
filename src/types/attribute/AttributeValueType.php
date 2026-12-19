@@ -22,4 +22,6 @@ final class AttributeValueType{
 	public const FLOAT = 1;
 	public const COLOR = 2;
 	public const STRING = 3;
+	public const LIGHTING = 4;
+	public const ATMOSPHERE = 5;
 }

@@ -32,11 +32,11 @@ final class ProtocolInfo{
 	 */
 
 	/** Actual Minecraft: PE protocol version */
-	public const CURRENT_PROTOCOL = 2259;
+	public const CURRENT_PROTOCOL = 2272;
 	/** Display version shown in the server logs. This should match the version on the game's home screen. */
-	public const MINECRAFT_VERSION = 'v26.70';
+	public const MINECRAFT_VERSION = 'v27.0';
 	/** Version sent on the network for client side compatibility checks. This may differ from the display version. */
-	public const MINECRAFT_VERSION_NETWORK = '1.26.70';
+	public const MINECRAFT_VERSION_NETWORK = '1.27.0';
 
 	public const LOGIN_PACKET = 0x01;
 	public const PLAY_STATUS_PACKET = 0x02;
@@ -190,7 +190,7 @@ final class ProtocolInfo{
 	public const POSITION_TRACKING_DB_CLIENT_REQUEST_PACKET = 0x9a;
 	public const DEBUG_INFO_PACKET = 0x9b;
 	public const PACKET_VIOLATION_WARNING_PACKET = 0x9c;
-	public const MOTION_PREDICTION_HINTS_PACKET = 0x9d;
+
 	public const ANIMATE_ENTITY_PACKET = 0x9e;
 	public const CAMERA_SHAKE_PACKET = 0x9f;
 	public const PLAYER_FOG_PACKET = 0xa0;
@@ -301,4 +301,6 @@ final class ProtocolInfo{
 	public const CLIENTBOUND_MUSIC_PLAYBACK_FAILURE_PACKET = 0x16d;
 	public const VIRTUAL_CONTAINER_OPEN_PACKET = 0x16e;
 	public const VIRTUAL_CONTAINER_CLOSE_PACKET = 0x16f;
+	public const CLIENTBOUND_PACK_SETTINGS_REMOTE_PACK_CATALOG_PACKET = 0x170;
+	public const CLIENTBOUND_SHIFT_COLLECTIONS_PACKET = 0x171;
 }

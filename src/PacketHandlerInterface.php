@@ -300,8 +300,6 @@ interface PacketHandlerInterface{
 
 	public function handlePacketViolationWarning(PacketViolationWarningPacket $packet) : bool;
 
-	public function handleMotionPredictionHints(MotionPredictionHintsPacket $packet) : bool;
-
 	public function handleAnimateEntity(AnimateEntityPacket $packet) : bool;
 
 	public function handleCameraShake(CameraShakePacket $packet) : bool;
@@ -505,4 +503,8 @@ interface PacketHandlerInterface{
 	public function handleVirtualContainerOpen(VirtualContainerOpenPacket $packet) : bool;
 
 	public function handleVirtualContainerClose(VirtualContainerClosePacket $packet) : bool;
+
+	public function handleClientboundPackSettingsRemotePackCatalog(ClientboundPackSettingsRemotePackCatalogPacket $packet) : bool;
+
+	public function handleClientboundShiftCollections(ClientboundShiftCollectionsPacket $packet) : bool;
 }

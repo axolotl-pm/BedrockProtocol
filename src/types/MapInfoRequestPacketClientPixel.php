@@ -18,11 +18,13 @@ use pmmp\encoding\ByteBufferReader;
 use pmmp\encoding\ByteBufferWriter;
 use pmmp\encoding\LE;
 use pocketmine\color\Color;
+use pocketmine\network\mcpe\protocol\PacketDecodeException;
 use function intdiv;
 
 final class MapInfoRequestPacketClientPixel{
 
 	private const Y_INDEX_MULTIPLIER = 128;
+	private const MAX_INDEX = 16383;
 
 	public function __construct(
 		public Color $color,
@@ -39,6 +41,9 @@ final class MapInfoRequestPacketClientPixel{
 	public static function read(ByteBufferReader $in) : self{
 		$color = LE::readUnsignedInt($in);
 		$index = LE::readUnsignedShort($in);
+		if($index > self::MAX_INDEX){
+			throw new PacketDecodeException("Pixel index must be at most " . self::MAX_INDEX . ", got $index");
+		}
 
 		$x = $index % self::Y_INDEX_MULTIPLIER;
 		$y = intdiv($index, self::Y_INDEX_MULTIPLIER);
